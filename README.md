@@ -5,9 +5,9 @@ Curso: Bacharelado em Sistemas de Informação - 6º período
 Disciplina: Segurança da Informação
 
 ## Integrantes
-- Nome 1
-- Nome 2
-- Nome 3
+- Heitor Messias Gomes
+- Kaiky Leite Malaquias
+- Samuel Kushi de Paiva
 
 ## 1. Descrição do cenário
 
