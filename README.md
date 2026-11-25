@@ -59,7 +59,3 @@ Servidor: WAN .10 e LAN .10; gateway WAN .1. SSH somente cliente interno; HTTPS 
 A baseline é criada automaticamente após aplicar o firewall. Não execute iniciar novamente se já existir. Após recriar a imagem, alterações legítimas podem exigir revisão manual da baseline; não a substitua sem investigar. As interfaces são identificadas pelos IPs. Referência: https://docs.docker.com/compose/how-tos/networking/ .
 
 Depois do teste inicial, remova a variável PowerShell com `Remove-Item Env:LAB_SEM_FIREWALL`. Não publique portas nem use dados reais.
-
-
-## Evidências finais
-Testes realizados em 25/11/2026: firewall WAN/LAN, HTTPS com curl -k, SSH por chave, recusa root, GPG e integridade. Consulte docs/Relatorio_Tecnico.pdf. A última captura WAN estava incompleta; há uma captura anterior completa da mesma versão. Preserve evidencias/chaves-publicas.asc gerado no seu ambiente. O teste com --cacert acima é complementar e não foi comprovado.
