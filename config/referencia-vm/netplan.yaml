@@ -1,0 +1,11 @@
+# Exemplo para VM, não utilizado no Docker. Ajuste os nomes das interfaces.
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      addresses: [172.28.10.10/24]
+      routes:
+        - to: default
+          via: 172.28.10.1
+    enp0s8:
+      addresses: [172.28.20.10/24]

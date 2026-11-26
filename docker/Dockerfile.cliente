@@ -1,0 +1,5 @@
+FROM ubuntu:24.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openssh-client nmap curl iproute2 ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY docker/start-cliente.sh /usr/local/bin/start-cliente.sh
+RUN chmod +x /usr/local/bin/start-cliente.sh
+ENTRYPOINT ["/usr/local/bin/start-cliente.sh"]

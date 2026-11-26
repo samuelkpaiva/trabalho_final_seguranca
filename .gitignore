@@ -1,0 +1,6 @@
+*.key
+*.pem
+**/id_ed25519
+**/private-keys-v1.d/
+**/secring.gpg
+.env

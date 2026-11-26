@@ -1,0 +1,9 @@
+FROM ubuntu:24.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends iptables iproute2 openssh-server nginx openssl gnupg curl ca-certificates && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -s /bin/bash adminmed && echo "adminmed:$(openssl rand -hex 32)" | chpasswd && mkdir -p /run/sshd /etc/hcd /estado /evidencias && chmod 700 /estado
+COPY scripts/ /opt/hcd/
+RUN chmod +x /opt/hcd/*.sh
+COPY config/ /opt/config/
+COPY docker/start-servidor.sh /opt/hcd/start-servidor.sh
+RUN chmod +x /opt/hcd/start-servidor.sh
+ENTRYPOINT ["/opt/hcd/start-servidor.sh"]

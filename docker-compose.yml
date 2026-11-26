@@ -1,0 +1,56 @@
+name: hospital-clinica-diagnosticos
+services:
+  servidor:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.servidor
+    init: true
+    depends_on:
+      interno:
+        condition: service_healthy
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    environment:
+      LAB_SEM_FIREWALL: '${LAB_SEM_FIREWALL:-0}'
+    networks:
+      wan: {ipv4_address: 172.28.10.10}
+      lan: {ipv4_address: 172.28.20.10}
+    volumes:
+      - ./evidencias:/evidencias
+      - ./gpg:/gpg
+      - estado:/estado
+      - ssh_publica:/ssh-publica:ro
+  interno:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cliente
+    init: true
+    volumes:
+      - cliente_ssh:/root/.ssh
+      - ssh_publica:/ssh-publica
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /ssh-publica/adminmed.pub && ssh-keygen -y -f /root/.ssh/id_ed25519 | cmp -s - /ssh-publica/adminmed.pub"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    networks:
+      lan: {ipv4_address: 172.28.20.20}
+  externo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cliente
+    init: true
+    networks:
+      wan: {ipv4_address: 172.28.10.20}
+networks:
+  wan:
+    ipam:
+      config: [{subnet: 172.28.10.0/24, gateway: 172.28.10.1}]
+  lan:
+    ipam:
+      config: [{subnet: 172.28.20.0/24, gateway: 172.28.20.1}]
+volumes:
+  estado:
+  cliente_ssh:
+  ssh_publica:

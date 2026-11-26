@@ -1,0 +1,16 @@
+Port 2222
+PermitRootLogin no
+AllowUsers adminmed
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+PermitEmptyPasswords no
+MaxAuthTries 3
+LoginGraceTime 30
+AllowTcpForwarding no
+X11Forwarding no
+UsePAM no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+PermitTunnel no
