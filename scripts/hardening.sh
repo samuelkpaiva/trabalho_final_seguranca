@@ -1,6 +1,5 @@
 #!/bin/bash
 set -eu
-# Não aplicar chmod recursivo em /etc: serviços precisam de permissões próprias.
 chmod 700 /estado
 chmod 755 /etc
 chmod 750 /var/log
@@ -13,4 +12,3 @@ install -m 600 -o adminmed -g adminmed /ssh-publica/adminmed.pub /home/adminmed/
 install -m 600 /opt/config/sshd_config /etc/ssh/sshd_config
 ssh-keygen -A
 /usr/sbin/sshd -t
-# A imagem instala somente pacotes necessários e atualiza no build.
