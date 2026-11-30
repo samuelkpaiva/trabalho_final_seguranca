@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 umask 077
-# Aplicação atômica: não deixa uma janela entre limpar e criar regras.
+
 iptables-restore <<'RULES'
 *filter
 :INPUT DROP [0:0]
